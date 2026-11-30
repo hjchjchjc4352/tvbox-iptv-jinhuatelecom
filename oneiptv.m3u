@@ -59,6 +59,8 @@ rtsp://115.233.43.111:554/PLTV/88888913/224/3221227747/1000010000000006000000000
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221227993/10000100000000060000000000794054_0.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="CCTV17农业农村" tvg-name="CCTV17农业农村" tvg-logo="https://myepg.org/Logo/CCTV17.png" group-title="央视标清",CCTV17农业农村
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229176/54864243.smil
+#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="CCTV-4K" tvg-name="CCTV-4K" tvg-logo="https://myepg.org/Logo/CCTV-4K.png" group-title="4K超高清",CCTV-4K
+rtsp://115.233.43.111:554/PLTV/88888913/224/3221229486/156724272.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="CCTV16奥林匹克" tvg-name="CCTV16奥林匹克" tvg-logo="https://myepg.org/Logo/CCTV16.png" group-title="4K超高清",CCTV16奥林匹克4K
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229331/74036079.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://myepg.org/Logo/北京卫视4K.png" group-title="4K超高清",北京卫视4K
@@ -267,6 +269,12 @@ rtsp://115.233.43.111:554/PLTV/88888913/224/3221229146/52584043.smil
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229205/52584046.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="宁波4影视" tvg-name="宁波4影视" tvg-logo="https://myepg.org/Logo/宁波影视剧.png" group-title="地方高清",宁波4影视
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229209/52584148.smil
+#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="温州新闻综合" tvg-name="温州新闻综合" tvg-logo="https://myepg.org/Logo/温州新闻综合.png" group-title="地方高清",温州新闻综合
+rtsp://115.233.43.111:554/PLTV/88888913/224/3221228993/10000100000000060000000004199197_0.smil
+#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="温州经济科技" tvg-name="温州经济科技" tvg-logo="https://myepg.org/Logo/温州经济科技.png" group-title="地方高清",温州经济科技
+rtsp://115.233.43.111:554/PLTV/88888913/224/3221229476/147415727.smil
+#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="温州都市生活" tvg-name="温州都市生活" tvg-logo="https://myepg.org/Logo/温州都市生活.png" group-title="地方高清",温州都市生活
+rtsp://115.233.43.111:554/PLTV/88888913/224/3221229479/147415924.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="钱江频道" tvg-name="钱江频道" tvg-logo="https://myepg.org/Logo/钱江频道.png" group-title="地方标清",钱江频道
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221227790/10000100000000060000000000304158_0.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="浙江经济生活" tvg-name="浙江经济生活" tvg-logo="https://myepg.org/Logo/浙江经济生活.png" group-title="地方标清",浙江经济生活
@@ -309,6 +317,8 @@ rtsp://115.233.43.111:554/PLTV/88888913/224/3221228233/1000010000000006000000000
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229471/139134633.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="江苏国际" tvg-name="江苏国际" tvg-logo="https://myepg.org/Logo/江苏国际.png" group-title="其他",江苏国际
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229494/150343750.smil
+#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="足球频道" tvg-name="足球频道" tvg-logo="https://myepg.org/Logo/足球频道.png" group-title="其他",足球频道
+rtsp://115.233.43.111:554/PLTV/88888913/224/3221229500/152252632.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="高清导视" tvg-name="高清导视" tvg-logo="高清导视" group-title="其他",高清导视
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221228038/10000100000000060000000001122729_0.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="导视频道" tvg-name="导视频道" tvg-logo="导视频道" group-title="其他",导视频道
