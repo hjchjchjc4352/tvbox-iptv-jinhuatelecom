@@ -207,22 +207,6 @@ rtsp://115.233.43.111:554/PLTV/88888913/224/3221227968/1000010000000006000000000
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229128/10000100000000060000000005781889_0.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://myepg.org/Logo/金鹰卡通.png" group-title="卫视标清",金鹰卡通
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229202/59229692.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="多彩文体" tvg-name="多彩文体" tvg-logo="https://myepg.org/Logo/多彩文体.png" group-title="付费高清",多彩文体
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229240/72486906.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="都市剧场" tvg-name="都市剧场" tvg-logo="https://myepg.org/Logo/都市剧场.png" group-title="付费高清",都市剧场
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229244/72486950.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="法治天地" tvg-name="法治天地" tvg-logo="https://myepg.org/Logo/法治天地.png" group-title="付费高清",法治天地
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229323/72486984.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="动漫秀场" tvg-name="动漫秀场" tvg-logo="https://myepg.org/Logo/动漫秀场.png" group-title="付费高清",动漫秀场
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229236/72486907.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="游戏风云" tvg-name="游戏风云" tvg-logo="https://myepg.org/Logo/游戏风云.png" group-title="付费高清",游戏风云
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229289/72488480.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="乐游" tvg-name="乐游" tvg-logo="https://myepg.org/Logo/乐游.png" group-title="付费高清",乐游
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229285/72486834.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="金色学堂" tvg-name="金色学堂" tvg-logo="https://myepg.org/Logo/金色学堂.png" group-title="付费高清",金色学堂
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229315/72486946.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="生活时尚" tvg-name="生活时尚" tvg-logo="https://myepg.org/Logo/生活时尚.png" group-title="付费高清",生活时尚
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229277/72486909.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="快乐垂钓" tvg-name="快乐垂钓" tvg-logo="https://myepg.org/Logo/快乐垂钓.jpg" group-title="付费高清",快乐垂钓
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229327/72487516.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="CGTN" tvg-name="CGTN" tvg-logo="https://myepg.org/Logo/CGTN.png" group-title="国际",CGTN
@@ -313,8 +297,6 @@ rtsp://115.233.43.111:554/PLTV/88888913/224/3221228327/1000010000000006000000000
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221228291/10000100000000060000000003102680_0.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="浙江民生资讯广播" tvg-name="浙江民生资讯广播" tvg-logo="https://myepg.org/Logo/浙江民生资讯广播.png" group-title="广播",浙江民生资讯广播
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221228233/10000100000000060000000003102678_0.smil
-#EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="东方财经" tvg-name="东方财经" tvg-logo="东方财经" group-title="其他",东方财经
-rtsp://115.233.43.111:554/PLTV/88888913/224/3221229471/139134633.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="江苏国际" tvg-name="江苏国际" tvg-logo="https://myepg.org/Logo/江苏国际.png" group-title="其他",江苏国际
 rtsp://115.233.43.111:554/PLTV/88888913/224/3221229494/150343750.smil
 #EXTINF:-1 catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" tvg-id="足球频道" tvg-name="足球频道" tvg-logo="https://myepg.org/Logo/足球频道.png" group-title="其他",足球频道
