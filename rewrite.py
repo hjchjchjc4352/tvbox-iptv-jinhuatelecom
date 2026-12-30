@@ -101,9 +101,9 @@ def quality_rank(name):
     """
     回看地址优先级：
 
-    高清       = 3
+    高清         = 3
     未标注清晰度 = 2
-    标清       = 1
+    标清         = 1
     """
 
     name = name.strip()
@@ -161,7 +161,19 @@ def build_catchup_source(live_url):
     根据选中的高清/标清单播地址生成回看地址。
 
     回看 IP 固定使用 ONE_IP。
-    时间格式使用 rtp2httpd 官方示例格式。
+
+    使用 rtp2httpd Web Player 官方支持的本地时间占位符：
+
+    {(b)YmdHMS} = 节目开始时间（本地时间）
+    {(e)YmdHMS} = 节目结束时间（本地时间）
+
+    r2h-seek-tz=UTC：
+    明确指定时间按 UTC 处理，避免 rtp2httpd
+    根据浏览器 User-Agent 时区再次转换时间。
+
+    注意：
+    此处的 UTC 是为了让时间数字原样透传，
+    并不代表把节目时间改成 UTC。
     """
 
     live_url = live_url.strip()
@@ -182,7 +194,8 @@ def build_catchup_source(live_url):
 
     return (
         f"rtsp://{ONE_IP}:554{path}"
-        "?playseek={utc:YmdHMS}-{utcend:YmdHMS}"
+        "?playseek={(b)YmdHMS}-{(e)YmdHMS}"
+        "&r2h-seek-tz=UTC"
     )
 
 
@@ -856,7 +869,8 @@ print(f"混合总频道：{len(added_keys)}")
 print("--------------------------------------")
 
 print(f"回看 IP：{ONE_IP}")
-print("回看时间格式：{utc:YmdHMS}-{utcend:YmdHMS}")
+print("回看时间格式：{(b)YmdHMS}-{(e)YmdHMS}")
+print("回看时区处理：r2h-seek-tz=UTC")
 
 print("--------------------------------------")
 
