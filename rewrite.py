@@ -80,13 +80,11 @@ def normalize_name(name):
 
     name = name.strip().casefold()
 
-    # 仅删除末尾的清晰度标记
     for suffix in ("高清", "标清"):
         if name.endswith(suffix):
             name = name[:-len(suffix)]
             break
 
-    # 去除标点、空格等
     name = re.sub(
         r"[\W_]+",
         "",
@@ -162,18 +160,18 @@ def build_catchup_source(live_url):
 
     回看 IP 固定使用 ONE_IP。
 
-    使用 rtp2httpd Web Player 官方支持的本地时间占位符：
+    使用第三方播放器可识别的 UTC 时间占位符：
 
-    {(b)YmdHMS} = 节目开始时间（本地时间）
-    {(e)YmdHMS} = 节目结束时间（本地时间）
+    {utc:YmdHMS}    = 节目开始时间（UTC）
+    {utcend:YmdHMS} = 节目结束时间（UTC）
 
-    r2h-seek-tz=UTC：
-    明确指定时间按 UTC 处理，避免 rtp2httpd
-    根据浏览器 User-Agent 时区再次转换时间。
+    r2h-seek-tz=UTC-8：
+
+    将 UTC 时间数字按 UTC-8 时区解释，
+    用于补偿 UTC 时间与上游北京时间墙钟格式之间的差异。
 
     注意：
-    此处的 UTC 是为了让时间数字原样透传，
-    并不代表把节目时间改成 UTC。
+    这是针对当前金华电信上游时间行为的待验证配置。
     """
 
     live_url = live_url.strip()
@@ -194,8 +192,8 @@ def build_catchup_source(live_url):
 
     return (
         f"rtsp://{ONE_IP}:554{path}"
-        "?playseek={(b)YmdHMS}-{(e)YmdHMS}"
-        "&r2h-seek-tz=UTC"
+        "?playseek={utc:YmdHMS}-{utcend:YmdHMS}"
+        "&r2h-seek-tz=UTC-8"
     )
 
 
@@ -209,7 +207,6 @@ def add_catchup(extinf, live_url):
     if not catchup_url:
         return extinf
 
-    # 删除已有回看属性，避免重复
     prefix, name = extinf.split(",", 1)
 
     prefix = re.sub(
@@ -335,7 +332,6 @@ for line in final_lines:
 
         name, url = line.split(",", 1)
 
-        # 金华新闻综合保持原样
         if name == SPECIAL_CHANNEL:
 
             output_lines.append(line)
@@ -521,7 +517,7 @@ write_original_m3u(
 
 # ============================================================
 # 建立单播回看索引
-# 关键修改：同一频道优先选择高清地址
+# 同一频道优先选择高清地址
 # ============================================================
 
 best_unicast_by_key = {}
@@ -573,9 +569,6 @@ def convert_multicast_url(url):
 
     url = url.strip()
 
-    # 上游原始模板：
-    # http://{{your_udpxy_address}}/udp/233.x.x.x:5140
-
     match = re.search(
         r"/udp/((?:\d{1,3}\.){3}\d{1,3}:\d+)",
         url
@@ -591,7 +584,6 @@ def convert_multicast_url(url):
             f"&fcc-type={FCC_TYPE}"
         )
 
-    # 兼容已经是 rtp:// 的组播地址
     if url.startswith("rtp://"):
 
         if "fcc=" not in url:
@@ -710,20 +702,17 @@ for entry in multicast_entries:
     name = entry["name"]
     key = normalize_name(name)
 
-    # 避免组播源内部重复
     if key in added_keys:
         continue
 
     extinf = entry["extinf"]
     url = entry["url"]
 
-    # 替换上游 Logo 占位符
     extinf = extinf.replace(
         "https://{{your_logo_address}}",
         LOGO_BASE
     )
 
-    # 优先使用单播 Logo 信息
     meta = get_logo_meta(name)
 
     if meta["tvg-logo"]:
@@ -734,12 +723,10 @@ for entry in multicast_entries:
             meta["tvg-logo"]
         )
 
-    # 查找对应单播回看地址
     unicast = best_unicast_by_key.get(key)
 
     if unicast:
 
-        # 高清优先，标清兜底
         extinf = add_catchup(
             extinf,
             unicast["url"]
@@ -763,7 +750,6 @@ for entry in multicast_entries:
 
 # ------------------------------------------------------------
 # 第二部分：组播没有的频道，用单播补全
-# 同样使用高清优先的回看/直播地址
 # ------------------------------------------------------------
 
 current_group = ""
@@ -789,15 +775,12 @@ for line in one_lines:
     if not key:
         continue
 
-    # 组播已有的频道不再补入
     if key in multicast_keys:
         continue
 
-    # 同一频道只补一次
     if key in supplemented_keys:
         continue
 
-    # 从最优索引中取地址，而不是直接使用当前遍历地址
     best = best_unicast_by_key.get(key)
 
     if not best:
@@ -869,8 +852,8 @@ print(f"混合总频道：{len(added_keys)}")
 print("--------------------------------------")
 
 print(f"回看 IP：{ONE_IP}")
-print("回看时间格式：{(b)YmdHMS}-{(e)YmdHMS}")
-print("回看时区处理：r2h-seek-tz=UTC")
+print("回看时间格式：{utc:YmdHMS}-{utcend:YmdHMS}")
+print("回看时区处理：r2h-seek-tz=UTC-8")
 
 print("--------------------------------------")
 
