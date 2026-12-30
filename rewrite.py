@@ -1,3 +1,4 @@
+
 import os
 import re
 import random
@@ -61,29 +62,6 @@ LOGO_BASE = (
 )
 
 # ============================================================
-# 回看时间格式
-# ============================================================
-
-# rtp2httpd M3U 短格式：
-# 节目开始：{utc:YmdHMS}
-# 节目结束：{utcend:YmdHMS}
-#
-# Web Player 和第三方播放器均使用这一格式。
-#
-# 原始 M3U 的 append 模式使用 Web Player 长格式：
-# 节目开始：${(b)yyyyMMddHHmmss|UTC}
-# 节目结束：${(e)yyyyMMddHHmmss|UTC}
-
-CATCHUP_SHORT_FORMAT = (
-    "{utc:YmdHMS}-{utcend:YmdHMS}"
-)
-
-CATCHUP_LONG_FORMAT = (
-    "${(b)yyyyMMddHHmmss|UTC}-"
-    "${(e)yyyyMMddHHmmss|UTC}"
-)
-
-# ============================================================
 # 频道名称处理
 # ============================================================
 
@@ -140,7 +118,6 @@ def quality_rank(name):
 
 
 def get_attr(line, key):
-
     match = re.search(
         rf'(?:^|\s){re.escape(key)}="([^"]*)"',
         line
@@ -161,7 +138,6 @@ def replace_attr(line, key, value):
     )
 
     if re.search(pattern, line):
-
         return re.sub(
             pattern,
             lambda m: m.group(1) + escaped + m.group(2),
@@ -182,20 +158,22 @@ def replace_attr(line, key, value):
 
 def build_catchup_source(live_url):
     """
-    根据选中的高清/标清单播地址生成完整 RTSP 回看地址。
+    根据选中的高清/标清单播地址生成回看地址。
 
     回看 IP 固定使用 ONE_IP。
 
-    使用 rtp2httpd 官方 M3U 短格式时间占位符：
+    使用 rtp2httpd Web Player 官方支持的本地时间占位符：
 
-    {utc:YmdHMS}       = 节目开始时间
-    {utcend:YmdHMS}    = 节目结束时间
+    {(b)YmdHMS} = 节目开始时间（本地时间）
+    {(e)YmdHMS} = 节目结束时间（本地时间）
 
-    该格式同时兼容：
-    1. rtp2httpd 内置 Web Player
-    2. 支持标准 Catchup 的第三方播放器
+    r2h-seek-tz=UTC：
+    明确指定时间按 UTC 处理，避免 rtp2httpd
+    根据浏览器 User-Agent 时区再次转换时间。
 
-    不在这里额外添加 r2h-seek-tz。
+    注意：
+    此处的 UTC 是为了让时间数字原样透传，
+    并不代表把节目时间改成 UTC。
     """
 
     live_url = live_url.strip()
@@ -216,7 +194,8 @@ def build_catchup_source(live_url):
 
     return (
         f"rtsp://{ONE_IP}:554{path}"
-        f"?playseek={CATCHUP_SHORT_FORMAT}"
+        "?playseek={(b)YmdHMS}-{(e)YmdHMS}"
+        "&r2h-seek-tz=UTC"
     )
 
 
@@ -441,8 +420,7 @@ def get_logo_meta(name):
 
 # ============================================================
 # 生成原有多源 M3U
-# catchup="append"
-# 使用 UTC 长格式占位符
+# 保持原有回看语法，不改变旧文件行为
 # ============================================================
 
 def write_original_m3u(output_file, source_lines):
@@ -475,7 +453,7 @@ def write_original_m3u(output_file, source_lines):
             f.write(
                 '#EXTINF:-1 '
                 'catchup="append" '
-                f'catchup-source="?playseek={CATCHUP_LONG_FORMAT}" '
+                'catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" '
                 f'tvg-id="{meta["tvg-id"]}" '
                 f'tvg-name="{meta["tvg-name"]}" '
                 f'tvg-logo="{meta["tvg-logo"]}" '
@@ -543,7 +521,7 @@ write_original_m3u(
 
 # ============================================================
 # 建立单播回看索引
-# 同一频道优先选择高清地址
+# 关键修改：同一频道优先选择高清地址
 # ============================================================
 
 best_unicast_by_key = {}
@@ -891,11 +869,8 @@ print(f"混合总频道：{len(added_keys)}")
 print("--------------------------------------")
 
 print(f"回看 IP：{ONE_IP}")
-print("混合 M3U 回看模式：catchup=default")
-print("多源 M3U 回看模式：catchup=append")
-print(f"混合 M3U 时间格式：{CATCHUP_SHORT_FORMAT}")
-print(f"多源 M3U 时间格式：{CATCHUP_LONG_FORMAT}")
-print("时间时区：UTC")
+print("回看时间格式：{(b)YmdHMS}-{(e)YmdHMS}")
+print("回看时区处理：r2h-seek-tz=UTC")
 
 print("--------------------------------------")
 
