@@ -185,7 +185,6 @@ def load_epg_mapping(filename):
 
         names = set()
 
-        # channel id 本身也作为一个精确匹配别名
         names.add(channel_id)
 
         for item in channel.findall("display-name"):
@@ -211,9 +210,7 @@ def load_epg_mapping(filename):
                     channel_id
                 )
 
-    # 只保留没有歧义的归一化映射
     normalized_map = {}
-
     ambiguous = {}
 
     for key, ids in normalized_candidates.items():
@@ -255,7 +252,6 @@ epg_unmatched_names = set()
 
 def match_epg_id(name):
 
-    # 第一优先级：精确名称匹配
     exact_ids = EPG_EXACT_MAP.get(
         name.casefold(),
         set()
@@ -277,7 +273,6 @@ def match_epg_id(name):
 
         return None
 
-    # 第二优先级：归一化匹配
     key = normalize_name(name)
 
     if key in EPG_NORMALIZED_MAP:
@@ -501,7 +496,6 @@ def get_logo_meta(name):
             "tvg-logo": "",
         }
 
-    # XMLTV 真实 ID 优先
     epg_id = match_epg_id(name)
 
     if epg_id:
@@ -513,7 +507,6 @@ def get_logo_meta(name):
 
 # ============================================================
 # 生成原有多源 M3U
-# 所有输出统一使用 XMLTV 真实 ID
 # ============================================================
 
 def write_original_m3u(output_file, source_lines):
@@ -761,6 +754,56 @@ def parse_multicast_m3u(filename):
 
 
 # ============================================================
+# 回看功能（修复原代码缺失的函数）
+# ============================================================
+
+def build_catchup_source(unicast_url):
+
+    unicast_url = unicast_url.strip()
+
+    separator = (
+        "&" if "?" in unicast_url else "?"
+    )
+
+    return (
+        f"{unicast_url}{separator}"
+        "playseek={utc:YmdHMS}-{utcend:YmdHMS}"
+        "&r2h-seek-tz=UTC-8"
+    )
+
+
+def add_catchup(extinf, unicast_url):
+
+    # 删除原有回看属性，避免重复
+    extinf = re.sub(
+        r'\s+catchup="[^"]*"',
+        "",
+        extinf
+    )
+
+    extinf = re.sub(
+        r'\s+catchup-source="[^"]*"',
+        "",
+        extinf
+    )
+
+    catchup_source = build_catchup_source(
+        unicast_url
+    )
+
+    prefix, channel_name = extinf.split(",", 1)
+
+    extinf = (
+        f'{prefix} '
+        f'catchup="default" '
+        f'catchup-source="{catchup_source}",'
+        f'{channel_name}'
+    )
+
+    return extinf
+
+
+# ============================================================
 # 检查组播文件
 # ============================================================
 
@@ -978,6 +1021,7 @@ if epg_unmatched_names:
     for name in sorted(epg_unmatched_names):
 
         print(f"  - {name}")
+
 
 # 输出报告文件
 with open(
