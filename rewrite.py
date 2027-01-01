@@ -1,7 +1,10 @@
 
 import os
 import re
+import gzip
 import random
+import xml.etree.ElementTree as ET
+from collections import defaultdict
 
 # ============================================================
 # 文件配置
@@ -11,6 +14,7 @@ TEST_FILE = "testcctv.txt"
 UPSTREAM_FILE = "upstream.txt"
 LOGO_M3U = "Hangzhou_Telecom_Unicast_ONLINE_LOGO.m3u"
 MULTICAST_M3U = "Zhejiang_Multicast.m3u"
+EPG_FILE = "epg.xml.gz"
 
 OUTPUT_TXT = "jinhuatelecomiptv.txt"
 OUTPUT_M3U = "jinhuatelecomiptv.m3u"
@@ -62,25 +66,15 @@ LOGO_BASE = (
 )
 
 # ============================================================
-# 频道名称处理
+# 频道名称归一化
 # ============================================================
 
 def normalize_name(name):
-    """
-    频道名称归一化。
-
-    以下名称会被认为是同一个频道：
-
-    CCTV1综合高清
-    CCTV1综合标清
-    CCTV1综合
-
-    同时忽略名称中的空格、连接符等差异。
-    """
 
     name = name.strip().casefold()
 
     for suffix in ("高清", "标清"):
+
         if name.endswith(suffix):
             name = name[:-len(suffix)]
             break
@@ -96,13 +90,6 @@ def normalize_name(name):
 
 
 def quality_rank(name):
-    """
-    回看地址优先级：
-
-    高清         = 3
-    未标注清晰度 = 2
-    标清         = 1
-    """
 
     name = name.strip()
 
@@ -115,7 +102,12 @@ def quality_rank(name):
     return 2
 
 
+# ============================================================
+# M3U 属性处理
+# ============================================================
+
 def get_attr(line, key):
+
     match = re.search(
         rf'(?:^|\s){re.escape(key)}="([^"]*)"',
         line
@@ -125,17 +117,19 @@ def get_attr(line, key):
 
 
 def replace_attr(line, key, value):
-    """
-    替换或增加 EXTINF 属性。
-    """
 
-    escaped = value.replace('"', "&quot;")
+    escaped = (
+        str(value)
+        .replace("&", "&amp;")
+        .replace('"', "&quot;")
+    )
 
     pattern = (
         rf'(\s{re.escape(key)}=")[^"]*(")'
     )
 
     if re.search(pattern, line):
+
         return re.sub(
             pattern,
             lambda m: m.group(1) + escaped + m.group(2),
@@ -151,82 +145,162 @@ def replace_attr(line, key, value):
 
 
 # ============================================================
-# 回看地址生成
+# XMLTV EPG 解析
 # ============================================================
 
-def build_catchup_source(live_url):
-    """
-    根据选中的高清/标清单播地址生成回看地址。
+def load_epg_mapping(filename):
 
-    回看 IP 固定使用 ONE_IP。
+    if not os.path.exists(filename):
 
-    使用第三方播放器可识别的 UTC 时间占位符：
+        raise FileNotFoundError(
+            f"找不到 EPG 文件：{filename}"
+        )
 
-    {utc:YmdHMS}    = 节目开始时间（UTC）
-    {utcend:YmdHMS} = 节目结束时间（UTC）
+    exact_map = {}
+    normalized_candidates = defaultdict(set)
 
-    r2h-seek-tz=UTC-8：
+    print()
+    print("========== XMLTV EPG 解析 ==========")
 
-    将 UTC 时间数字按 UTC-8 时区解释，
-    用于补偿 UTC 时间与上游北京时间墙钟格式之间的差异。
+    with gzip.open(filename, "rb") as f:
 
-    注意：
-    这是针对当前金华电信上游时间行为的待验证配置。
-    """
+        root = ET.parse(f).getroot()
 
-    live_url = live_url.strip()
+    channels = root.findall(".//channel")
 
-    match = re.match(
-        r"^rtsp://[^/]+(/[^?]*)",
-        live_url,
-        flags=re.IGNORECASE
+    if not channels:
+
+        raise RuntimeError(
+            "EPG 文件中没有找到任何 XMLTV channel"
+        )
+
+    for channel in channels:
+
+        channel_id = (
+            channel.get("id", "").strip()
+        )
+
+        if not channel_id:
+            continue
+
+        names = set()
+
+        # channel id 本身也作为一个精确匹配别名
+        names.add(channel_id)
+
+        for item in channel.findall("display-name"):
+
+            display_name = (
+                item.text or ""
+            ).strip()
+
+            if display_name:
+                names.add(display_name)
+
+        for name in names:
+
+            exact_map.setdefault(
+                name.casefold(),
+                set()
+            ).add(channel_id)
+
+            key = normalize_name(name)
+
+            if key:
+                normalized_candidates[key].add(
+                    channel_id
+                )
+
+    # 只保留没有歧义的归一化映射
+    normalized_map = {}
+
+    ambiguous = {}
+
+    for key, ids in normalized_candidates.items():
+
+        if len(ids) == 1:
+
+            normalized_map[key] = next(iter(ids))
+
+        else:
+
+            ambiguous[key] = sorted(ids)
+
+    print(f"XMLTV 频道数量：{len(channels)}")
+    print(f"精确名称映射：{len(exact_map)}")
+    print(f"唯一归一化映射：{len(normalized_map)}")
+    print(f"歧义映射数量：{len(ambiguous)}")
+
+    return exact_map, normalized_map, ambiguous
+
+
+EPG_EXACT_MAP, EPG_NORMALIZED_MAP, EPG_AMBIGUOUS = (
+    load_epg_mapping(EPG_FILE)
+)
+
+
+# ============================================================
+# EPG ID 匹配
+# ============================================================
+
+epg_match_stats = {
+    "exact": 0,
+    "normalized": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+}
+
+epg_unmatched_names = set()
+
+
+def match_epg_id(name):
+
+    # 第一优先级：精确名称匹配
+    exact_ids = EPG_EXACT_MAP.get(
+        name.casefold(),
+        set()
     )
 
-    if not match:
-        return ""
+    if len(exact_ids) == 1:
 
-    path = match.group(1)
+        epg_match_stats["exact"] += 1
 
-    if not path.startswith("/PLTV"):
-        return ""
+        return next(iter(exact_ids))
 
-    return (
-        f"rtsp://{ONE_IP}:554{path}"
-        "?playseek={utc:YmdHMS}-{utcend:YmdHMS}"
-        "&r2h-seek-tz=UTC-8"
-    )
+    if len(exact_ids) > 1:
 
+        epg_match_stats["ambiguous"] += 1
 
-def add_catchup(extinf, live_url):
-    """
-    为频道添加完整 RTSP 回看地址。
-    """
+        epg_unmatched_names.add(
+            f"{name}（精确匹配存在多个 ID）"
+        )
 
-    catchup_url = build_catchup_source(live_url)
+        return None
 
-    if not catchup_url:
-        return extinf
+    # 第二优先级：归一化匹配
+    key = normalize_name(name)
 
-    prefix, name = extinf.split(",", 1)
+    if key in EPG_NORMALIZED_MAP:
 
-    prefix = re.sub(
-        r'\s+catchup="[^"]*"',
-        "",
-        prefix
-    )
+        epg_match_stats["normalized"] += 1
 
-    prefix = re.sub(
-        r'\s+catchup-source="[^"]*"',
-        "",
-        prefix
-    )
+        return EPG_NORMALIZED_MAP[key]
 
-    prefix += (
-        ' catchup="default"'
-        f' catchup-source="{catchup_url}"'
-    )
+    if key in EPG_AMBIGUOUS:
 
-    return prefix + "," + name
+        epg_match_stats["ambiguous"] += 1
+
+        epg_unmatched_names.add(
+            f"{name}（归一化匹配存在多个 ID）"
+        )
+
+        return None
+
+    epg_match_stats["unmatched"] += 1
+
+    epg_unmatched_names.add(name)
+
+    return None
 
 
 # ============================================================
@@ -347,6 +421,7 @@ for line in final_lines:
         for b in bases:
 
             ips = DEFAULT_IPS.copy()
+
             random.shuffle(ips)
 
             for ip in ips:
@@ -395,28 +470,50 @@ if os.path.exists(LOGO_M3U):
             }
 
 
+# ============================================================
+# 获取频道元数据
+# ============================================================
+
 def get_logo_meta(name):
 
+    meta = None
+
     if name in logo_map:
-        return logo_map[name]
 
-    key = normalize_name(name)
+        meta = logo_map[name].copy()
 
-    for logo_name, meta in logo_map.items():
+    else:
 
-        if normalize_name(logo_name) == key:
-            return meta
+        key = normalize_name(name)
 
-    return {
-        "tvg-id": name,
-        "tvg-name": name,
-        "tvg-logo": "",
-    }
+        for logo_name, logo_meta in logo_map.items():
+
+            if normalize_name(logo_name) == key:
+
+                meta = logo_meta.copy()
+                break
+
+    if meta is None:
+
+        meta = {
+            "tvg-id": name,
+            "tvg-name": name,
+            "tvg-logo": "",
+        }
+
+    # XMLTV 真实 ID 优先
+    epg_id = match_epg_id(name)
+
+    if epg_id:
+
+        meta["tvg-id"] = epg_id
+
+    return meta
 
 
 # ============================================================
 # 生成原有多源 M3U
-# 保持原有回看语法，不改变旧文件行为
+# 所有输出统一使用 XMLTV 真实 ID
 # ============================================================
 
 def write_original_m3u(output_file, source_lines):
@@ -496,6 +593,7 @@ for line in output_lines:
         continue
 
     seen_channels.add(name)
+
     one_lines.append(line)
 
 
@@ -551,7 +649,7 @@ for line in one_lines:
 
 
 # ============================================================
-# 统计高清、普通、标清匹配情况
+# 统计回看清晰度
 # ============================================================
 
 quality_stats = {
@@ -663,7 +761,7 @@ def parse_multicast_m3u(filename):
 
 
 # ============================================================
-# 生成组播 + 单播补全混合 M3U
+# 检查组播文件
 # ============================================================
 
 if not os.path.exists(MULTICAST_M3U):
@@ -684,6 +782,10 @@ if not multicast_entries:
     )
 
 
+# ============================================================
+# 生成混合 M3U
+# ============================================================
+
 mix_lines = []
 
 mix_lines.append(
@@ -693,6 +795,7 @@ mix_lines.append(
 multicast_keys = set()
 added_keys = set()
 
+
 # ------------------------------------------------------------
 # 第一部分：组播频道优先
 # ------------------------------------------------------------
@@ -700,6 +803,7 @@ added_keys = set()
 for entry in multicast_entries:
 
     name = entry["name"]
+
     key = normalize_name(name)
 
     if key in added_keys:
@@ -715,6 +819,21 @@ for entry in multicast_entries:
 
     meta = get_logo_meta(name)
 
+    # 强制统一 EPG ID
+    extinf = replace_attr(
+        extinf,
+        "tvg-id",
+        meta["tvg-id"]
+    )
+
+    # 统一 tvg-name
+    extinf = replace_attr(
+        extinf,
+        "tvg-name",
+        meta["tvg-name"]
+    )
+
+    # 更新 Logo
     if meta["tvg-logo"]:
 
         extinf = replace_attr(
@@ -723,6 +842,7 @@ for entry in multicast_entries:
             meta["tvg-logo"]
         )
 
+    # 查找最佳单播回看地址
     unicast = best_unicast_by_key.get(key)
 
     if unicast:
@@ -733,12 +853,15 @@ for entry in multicast_entries:
         )
 
         if unicast["rank"] == 3:
+
             quality_stats["高清"] += 1
 
         elif unicast["rank"] == 1:
+
             quality_stats["标清"] += 1
 
         else:
+
             quality_stats["未标注"] += 1
 
     mix_lines.append(extinf)
@@ -823,7 +946,53 @@ with open(OUTPUT_MIX_M3U, "w", encoding="utf-8") as f:
 
 
 # ============================================================
-# 输出统计
+# EPG 匹配统计
+# ============================================================
+
+print()
+print("======================================")
+print("EPG 频道 ID 匹配统计")
+print("======================================")
+
+print(
+    f"精确匹配次数：{epg_match_stats['exact']}"
+)
+
+print(
+    f"归一化匹配次数：{epg_match_stats['normalized']}"
+)
+
+print(
+    f"未匹配次数：{epg_match_stats['unmatched']}"
+)
+
+print(
+    f"歧义匹配次数：{epg_match_stats['ambiguous']}"
+)
+
+if epg_unmatched_names:
+
+    print()
+    print("未匹配或存在歧义的频道：")
+
+    for name in sorted(epg_unmatched_names):
+
+        print(f"  - {name}")
+
+# 输出报告文件
+with open(
+    "epg_unmatched.txt",
+    "w",
+    encoding="utf-8"
+) as f:
+
+    for name in sorted(epg_unmatched_names):
+
+        f.write(name + "\n")
+
+
+# ============================================================
+# 输出 IPTV 统计
 # ============================================================
 
 multicast_count = len(multicast_keys)
@@ -870,5 +1039,7 @@ print(
 )
 
 print("--------------------------------------")
+
 print(f"FCC：{FCC_IP}:{FCC_PORT} ({FCC_TYPE})")
+
 print("======================================")
