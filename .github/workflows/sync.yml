@@ -4,6 +4,7 @@ name: Sync and Rewrite IPTV
 on:
   schedule:
     - cron: "0 5 * * 1"  # 每周一 UTC 05:00，北京时间 13:00
+
   workflow_dispatch:
 
 permissions:
@@ -21,41 +22,125 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
+
+      # ======================================================
+      # 1. Checkout
+      # ======================================================
+
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # ======================================================
+      # 2. Python
+      # ======================================================
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
 
-      # 下载浙江电信单播 TXT
+      # ======================================================
+      # 3. 下载浙江电信单播 TXT
+      # ======================================================
+
       - name: Download unicast TXT
         run: |
           curl -fL --retry 3 --retry-delay 2 \
             "https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Zhejiang_Unicast/Zhejiang_Unicast.txt" \
             -o upstream.txt
 
-      # 下载浙江电信单播 M3U（Logo）
+      # ======================================================
+      # 4. 下载浙江电信单播 M3U（Logo）
+      # ======================================================
+
       - name: Download unicast M3U
         run: |
           curl -fL --retry 3 --retry-delay 2 \
             "https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Zhejiang_Unicast/Zhejiang_Unicast_OL.m3u" \
             -o Hangzhou_Telecom_Unicast_ONLINE_LOGO.m3u
 
-      # 下载浙江电信组播 M3U
+      # ======================================================
+      # 5. 下载浙江电信组播 M3U
+      # ======================================================
+
       - name: Download multicast M3U
         run: |
           curl -fL --retry 3 --retry-delay 2 \
             "https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Zhejiang_Multicast/Zhejiang_Multicast.m3u" \
             -o Zhejiang_Multicast.m3u
 
-      # 执行转换
+      # ======================================================
+      # 6. 下载 XMLTV EPG
+      # ======================================================
+
+      - name: Download XMLTV EPG
+        run: |
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://myepg.org/EPG/Zhejiang_Unicast.xml.gz" \
+            -o epg.xml.gz
+
+          echo "========== EPG 文件检查 =========="
+
+          ls -lh epg.xml.gz
+
+          gzip -t epg.xml.gz
+
+          echo "EPG gzip 文件验证成功"
+
+      # ======================================================
+      # 7. 检查必要文件
+      # ======================================================
+
+      - name: Verify input files
+        run: |
+          test -s upstream.txt
+          test -s Hangzhou_Telecom_Unicast_ONLINE_LOGO.m3u
+          test -s Zhejiang_Multicast.m3u
+          test -s epg.xml.gz
+
+          echo "所有输入文件检查通过"
+
+      # ======================================================
+      # 8. 执行转换
+      # ======================================================
+
       - name: Rewrite IPTV files
         run: |
           python rewrite.py
 
-      # 提交更新
+      # ======================================================
+      # 9. 输出 EPG 修复结果
+      # ======================================================
+
+      - name: Check generated EPG IDs
+        run: |
+          echo "========== CCTV1 EPG 检查 =========="
+
+          grep -E 'tvg-id="[^"]*".*,CCTV1综合' \
+            jinhuatelecomiptv_mix.m3u || true
+
+          echo
+          echo "========== 未匹配频道 =========="
+
+          if [ -f epg_unmatched.txt ]; then
+            cat epg_unmatched.txt
+          fi
+
+          echo
+          echo "========== 生成文件 =========="
+
+          ls -lh \
+            jinhuatelecomiptv.txt \
+            jinhuatelecomiptv.m3u \
+            oneiptv.txt \
+            oneiptv.m3u \
+            jinhuatelecomiptv_mix.m3u \
+            epg_unmatched.txt
+
+      # ======================================================
+      # 10. 提交更新
+      # ======================================================
+
       - name: Commit and push changes
         run: |
           git config --local user.email "github-actions@github.com"
@@ -66,11 +151,17 @@ jobs:
             jinhuatelecomiptv.m3u \
             oneiptv.txt \
             oneiptv.m3u \
-            jinhuatelecomiptv_mix.m3u
+            jinhuatelecomiptv_mix.m3u \
+            epg_unmatched.txt
 
           if ! git diff --cached --quiet; then
-            git commit -m "Auto sync IPTV sources"
+
+            git commit -m "Auto sync IPTV sources and fix EPG IDs"
+
             git push
+
           else
+
             echo "No changes to commit"
+
           fi
