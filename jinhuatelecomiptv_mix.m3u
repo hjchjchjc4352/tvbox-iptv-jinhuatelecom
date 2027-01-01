@@ -1,75 +1,75 @@
 #EXTM3U x-tvg-url="https://myepg.org/EPG/Zhejiang_Unicast.xml.gz"
-#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="https://myepg.org/Logo/CCTV1.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228078/10000100000000060000000002460690_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV1综合
+#EXTINF:-1 tvg-id="CCTV1综合" tvg-name="CCTV1综合" tvg-logo="https://myepg.org/Logo/CCTV1.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228078/10000100000000060000000002460690_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV1综合
 rtp://233.50.201.118:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://myepg.org/Logo/CCTV2.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228083/10000100000000060000000002633372_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV2财经
+#EXTINF:-1 tvg-id="CCTV2财经" tvg-name="CCTV2财经" tvg-logo="https://myepg.org/Logo/CCTV2.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228083/10000100000000060000000002633372_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV2财经
 rtp://233.50.201.119:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://myepg.org/Logo/CCTV3.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229136/10000100000000060000000005809121_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV3综艺
+#EXTINF:-1 tvg-id="CCTV3综艺高清" tvg-name="CCTV3综艺高清" tvg-logo="https://myepg.org/Logo/CCTV3.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229136/10000100000000060000000005809121_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV3综艺
 rtp://233.50.201.196:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://myepg.org/Logo/CCTV4.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229474/139134403.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV4中文国际
+#EXTINF:-1 tvg-id="CCTV4中文国际" tvg-name="CCTV4中文国际" tvg-logo="https://myepg.org/Logo/CCTV4.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229474/139134403.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV4中文国际
 rtp://233.50.200.101:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://myepg.org/Logo/CCTV5.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229114/10000100000000060000000005809143_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV5体育
+#EXTINF:-1 tvg-id="CCTV5体育" tvg-name="CCTV5体育" tvg-logo="https://myepg.org/Logo/CCTV5.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229114/10000100000000060000000005809143_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV5体育
 rtp://233.50.201.197:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV5+" tvg-name="CCTV5+" tvg-logo="https://myepg.org/Logo/CCTV5+.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229201/52583204.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV5+体育赛事
+#EXTINF:-1 tvg-id="CCTV5+体育赛事" tvg-name="CCTV5+体育赛事" tvg-logo="https://myepg.org/Logo/CCTV5+.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229201/52583204.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV5+体育赛事
 rtp://233.50.201.220:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://myepg.org/Logo/CCTV6.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229161/10000100000000060000000005809142_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV6电影
+#EXTINF:-1 tvg-id="CCTV6电影" tvg-name="CCTV6电影" tvg-logo="https://myepg.org/Logo/CCTV6.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229161/10000100000000060000000005809142_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV6电影
 rtp://233.50.201.198:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://myepg.org/Logo/CCTV7.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228093/10000100000000060000000002633385_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV7国防军事
+#EXTINF:-1 tvg-id="CCTV7国防军事" tvg-name="CCTV7国防军事" tvg-logo="https://myepg.org/Logo/CCTV7.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228093/10000100000000060000000002633385_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV7国防军事
 rtp://233.50.201.120:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://myepg.org/Logo/CCTV8.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229157/10000100000000060000000005809141_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV8电视剧
+#EXTINF:-1 tvg-id="CCTV8电视剧" tvg-name="CCTV8电视剧" tvg-logo="https://myepg.org/Logo/CCTV8.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229157/10000100000000060000000005809141_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV8电视剧
 rtp://233.50.201.199:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://myepg.org/Logo/CCTV9.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228112/10000100000000060000000002633384_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV9纪录
+#EXTINF:-1 tvg-id="CCTV9纪录高清" tvg-name="CCTV9纪录高清" tvg-logo="https://myepg.org/Logo/CCTV9.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228112/10000100000000060000000002633384_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV9纪录
 rtp://233.50.201.121:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://myepg.org/Logo/CCTV10.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228131/10000100000000060000000002633383_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV10科教
+#EXTINF:-1 tvg-id="CCTV10科教" tvg-name="CCTV10科教" tvg-logo="https://myepg.org/Logo/CCTV10.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228131/10000100000000060000000002633383_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV10科教
 rtp://233.50.201.122:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://myepg.org/Logo/CCTV11.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227777/10000100000000060000000000304164_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV11戏曲
+#EXTINF:-1 tvg-id="CCTV11戏曲" tvg-name="CCTV11戏曲" tvg-logo="https://myepg.org/Logo/CCTV11.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227777/10000100000000060000000000304164_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV11戏曲
 rtp://233.50.200.132:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://myepg.org/Logo/CCTV12.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228130/10000100000000060000000002633382_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV12社会与法
+#EXTINF:-1 tvg-id="CCTV12社会与法" tvg-name="CCTV12社会与法" tvg-logo="https://myepg.org/Logo/CCTV12.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228130/10000100000000060000000002633382_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV12社会与法
 rtp://233.50.201.123:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://myepg.org/Logo/CCTV13.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229154/52628615.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV13新闻
+#EXTINF:-1 tvg-id="CCTV13新闻" tvg-name="CCTV13新闻" tvg-logo="https://myepg.org/Logo/CCTV13.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229154/52628615.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV13新闻
 rtp://233.50.201.246:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://myepg.org/Logo/CCTV14.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228088/10000100000000060000000002633381_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV14少儿
+#EXTINF:-1 tvg-id="CCTV14少儿" tvg-name="CCTV14少儿" tvg-logo="https://myepg.org/Logo/CCTV14.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228088/10000100000000060000000002633381_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV14少儿
 rtp://233.50.201.124:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://myepg.org/Logo/CCTV15.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227993/10000100000000060000000000794054_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV15音乐
+#EXTINF:-1 tvg-id="CCTV15音乐" tvg-name="CCTV15音乐" tvg-logo="https://myepg.org/Logo/CCTV15.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227993/10000100000000060000000000794054_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV15音乐
 rtp://233.50.200.133:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://myepg.org/Logo/CCTV16.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229307/70526246.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV16奥林匹克
+#EXTINF:-1 tvg-id="CCTV16奥林匹克" tvg-name="CCTV16奥林匹克" tvg-logo="https://myepg.org/Logo/CCTV16.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229307/70526246.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV16奥林匹克
 rtp://233.50.201.192:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://myepg.org/Logo/CCTV17.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229176/54864243.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV17农业农村
+#EXTINF:-1 tvg-id="CCTV17农业农村" tvg-name="CCTV17农业农村" tvg-logo="https://myepg.org/Logo/CCTV17.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229176/54864243.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV17农业农村
 rtp://233.50.200.113:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="环球奇观" tvg-name="环球奇观" tvg-logo="https://myepg.org/Logo/环球奇观.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229483/152252603.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",环球奇观
 rtp://233.50.201.222:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="CCTV-4K" tvg-name="CCTV-4K" tvg-logo="https://myepg.org/Logo/CCTV-4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229486/156724272.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV-4K
 rtp://233.50.202.110:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://myepg.org/Logo/CCTV16.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229331/74036079.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV16奥林匹克4K
+#EXTINF:-1 tvg-id="CCTV16奥林匹克" tvg-name="CCTV16奥林匹克" tvg-logo="https://myepg.org/Logo/CCTV16.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229331/74036079.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV16奥林匹克4K
 rtp://233.50.201.63:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://myepg.org/Logo/北京卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229453/128124469.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://myepg.org/Logo/北京卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229453/128124469.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",北京卫视4K
 rtp://233.50.202.100:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://myepg.org/Logo/广东卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229456/131699760.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://myepg.org/Logo/广东卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229456/131699760.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",广东卫视4K
 rtp://233.50.202.101:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://myepg.org/Logo/深圳卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229455/131699790.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-name="深圳卫视4K" tvg-logo="https://myepg.org/Logo/深圳卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229455/131699790.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",深圳卫视4K
 rtp://233.50.202.102:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://myepg.org/Logo/浙江卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229473/136086103.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视4K" tvg-name="浙江卫视4K" tvg-logo="https://myepg.org/Logo/浙江卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229473/136086103.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",浙江卫视4K
 rtp://233.50.202.104:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://myepg.org/Logo/东方卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229460/136083232.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视4K" tvg-name="东方卫视4K" tvg-logo="https://myepg.org/Logo/东方卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229460/136083232.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",东方卫视4K
 rtp://233.50.202.105:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://myepg.org/Logo/湖南卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229464/136083240.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-name="湖南卫视4K" tvg-logo="https://myepg.org/Logo/湖南卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229464/136083240.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",湖南卫视4K
 rtp://233.50.202.106:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://myepg.org/Logo/江苏卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229468/136083267.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视4K" tvg-name="江苏卫视4K" tvg-logo="https://myepg.org/Logo/江苏卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229468/136083267.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",江苏卫视4K
 rtp://233.50.202.107:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="https://myepg.org/Logo/四川卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229470/136083195.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视4K" tvg-name="四川卫视4K" tvg-logo="https://myepg.org/Logo/四川卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229470/136083195.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",四川卫视4K
 rtp://233.50.202.109:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://myepg.org/Logo/山东卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229467/136083251.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视4K" tvg-name="山东卫视4K" tvg-logo="https://myepg.org/Logo/山东卫视.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229467/136083251.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",山东卫视4K
 rtp://233.50.202.108:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://myepg.org/Logo/贵州卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229478/157827709.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",贵州卫视4K
+#EXTINF:-1 tvg-id="贵州卫视4K" tvg-name="贵州卫视4K" tvg-logo="https://myepg.org/Logo/贵州卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229478/157827709.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",贵州卫视4K
 rtp://233.50.202.120:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视" tvg-logo="https://myepg.org/Logo/辽宁卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229481/157827766.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",辽宁卫视4K
+#EXTINF:-1 tvg-id="辽宁卫视4K" tvg-name="辽宁卫视4K" tvg-logo="https://myepg.org/Logo/辽宁卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229481/157827766.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",辽宁卫视4K
 rtp://233.50.202.121:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="https://myepg.org/Logo/重庆卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229492/157827807.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",重庆卫视4K
+#EXTINF:-1 tvg-id="重庆卫视4K" tvg-name="重庆卫视4K" tvg-logo="https://myepg.org/Logo/重庆卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229492/157827807.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",重庆卫视4K
 rtp://233.50.202.122:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="天津卫视" tvg-name="天津卫视" tvg-logo="https://myepg.org/Logo/天津卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229503/157827821.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",天津卫视4K
+#EXTINF:-1 tvg-id="天津卫视4K" tvg-name="天津卫视4K" tvg-logo="https://myepg.org/Logo/天津卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229503/157827821.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",天津卫视4K
 rtp://233.50.202.124:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="https://myepg.org/Logo/江西卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229489/157827853.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",江西卫视4K
+#EXTINF:-1 tvg-id="江西卫视4K" tvg-name="江西卫视4K" tvg-logo="https://myepg.org/Logo/江西卫视4K.png" group-title="4K超高清" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229489/157827853.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",江西卫视4K
 rtp://233.50.202.123:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="多彩文体" tvg-name="多彩文体" tvg-logo="https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Logo/多彩文体.png" group-title="4K超高清",多彩文体4K
+#EXTINF:-1 tvg-id="多彩文体4K" tvg-name="多彩文体4K" tvg-logo="https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Logo/多彩文体.png" group-title="4K超高清",多彩文体4K
 rtp://233.50.200.52:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="BesTV-1" tvg-name="BesTV-1" tvg-logo="https://raw.githubusercontent.com/LionixQ/Zhejiang_Telecom_IPTV/main/Logo/BesTV.png" group-title="4K超高清",BesTV-1
 rtp://233.50.200.182:5140?fcc=115.233.43.70:8027&fcc-type=huawei
@@ -93,7 +93,7 @@ rtp://233.50.201.105:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 rtp://233.50.201.106:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://myepg.org/Logo/北京卫视.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228080/10000100000000060000000001063209_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",北京卫视
 rtp://233.50.201.107:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="纪实科教" tvg-name="纪实科教" tvg-logo="https://myepg.org/Logo/纪实科教.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229419/110036300.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",纪实科教
+#EXTINF:-1 tvg-id="纪实科教高清" tvg-name="纪实科教高清" tvg-logo="https://myepg.org/Logo/纪实科教.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229419/110036300.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",纪实科教
 rtp://233.50.202.34:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="https://myepg.org/Logo/四川卫视.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229046/10000100000000060000000004835838_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",四川卫视
 rtp://233.50.201.139:5140?fcc=115.233.43.70:8027&fcc-type=huawei
@@ -145,17 +145,17 @@ rtp://233.50.202.44:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 rtp://233.50.201.51:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="宁夏卫视" tvg-name="宁夏卫视" tvg-logo="https://myepg.org/Logo/宁夏卫视.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229462/134307486.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",宁夏卫视
 rtp://233.50.202.45:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="新疆卫视" tvg-name="新疆卫视" tvg-logo="https://myepg.org/Logo/新疆卫视.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229459/134307257.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",新疆卫视
+#EXTINF:-1 tvg-id="新疆卫视高清" tvg-name="新疆卫视高清" tvg-logo="https://myepg.org/Logo/新疆卫视.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229459/134307257.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",新疆卫视
 rtp://233.50.202.46:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="中国教育1台" tvg-name="中国教育1台" tvg-logo="https://myepg.org/Logo/CETV1.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227968/10000100000000060000000000789246_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",中国教育1台
 rtp://233.50.200.169:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="中国教育4台" tvg-name="中国教育4台" tvg-logo="https://myepg.org/Logo/CETV4.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229128/10000100000000060000000005781889_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",中国教育4台
 rtp://233.50.200.174:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="凤凰中文" tvg-name="凤凰中文" tvg-logo="https://myepg.org/Logo/凤凰中文.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229422/110077577.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",凤凰中文
+#EXTINF:-1 tvg-id="凤凰中文高清" tvg-name="凤凰中文高清" tvg-logo="https://myepg.org/Logo/凤凰中文.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229422/110077577.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",凤凰中文
 rtp://233.50.202.35:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="凤凰资讯" tvg-name="凤凰资讯" tvg-logo="https://myepg.org/Logo/凤凰资讯.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229423/110077527.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",凤凰资讯
+#EXTINF:-1 tvg-id="凤凰资讯高清" tvg-name="凤凰资讯高清" tvg-logo="https://myepg.org/Logo/凤凰资讯.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229423/110077527.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",凤凰资讯
 rtp://233.50.202.36:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="卡酷少儿" tvg-name="卡酷少儿" tvg-logo="https://myepg.org/Logo/卡酷少儿.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229420/110036417.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",卡酷少儿
+#EXTINF:-1 tvg-id="卡酷少儿" tvg-name="卡酷少儿高清" tvg-logo="https://myepg.org/Logo/卡酷少儿.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229420/110036417.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",卡酷少儿
 rtp://233.50.202.33:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://myepg.org/Logo/金鹰卡通.png" group-title="卫视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229202/59229692.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",金鹰卡通
 rtp://233.50.201.73:5140?fcc=115.233.43.70:8027&fcc-type=huawei
@@ -169,7 +169,7 @@ rtp://233.50.201.37:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 rtp://233.50.201.38:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="CGTN俄罗斯语" tvg-name="CGTN俄罗斯语" tvg-logo="https://myepg.org/Logo/CGTN俄罗斯语.png" group-title="国际" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229162/54864352.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CGTN俄罗斯语
 rtp://233.50.201.39:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="浙江钱江都市" tvg-name="浙江钱江都市" tvg-logo="https://myepg.org/Logo/钱江频道.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227790/10000100000000060000000000304158_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",钱江频道
+#EXTINF:-1 tvg-id="钱江频道" tvg-name="钱江频道" tvg-logo="https://myepg.org/Logo/钱江频道.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221227790/10000100000000060000000000304158_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",钱江频道
 rtp://233.50.201.132:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="浙江经济生活" tvg-name="浙江经济生活" tvg-logo="https://myepg.org/Logo/浙江经济生活.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229115/10000100000000060000000004799165_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",浙江经济生活
 rtp://233.50.201.133:5140?fcc=115.233.43.70:8027&fcc-type=huawei
@@ -181,7 +181,7 @@ rtp://233.50.201.136:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 rtp://233.50.201.137:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="浙江少儿" tvg-name="浙江少儿" tvg-logo="https://myepg.org/Logo/浙江少儿.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229030/10000100000000060000000004799160_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",浙江少儿
 rtp://233.50.201.138:5140?fcc=115.233.43.70:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="之江纪录" tvg-name="之江纪录" tvg-logo="https://myepg.org/Logo/之江纪录.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229409/92749537.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",之江纪录
+#EXTINF:-1 tvg-id="之江纪录高清" tvg-name="之江纪录高清" tvg-logo="https://myepg.org/Logo/之江纪录.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229409/92749537.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",之江纪录
 rtp://233.50.202.25:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="杭州1综合" tvg-name="杭州1综合" tvg-logo="https://myepg.org/Logo/杭州综合.png" group-title="地方" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221229189/52579603.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",杭州1综合
 rtp://233.50.201.173:5140?fcc=115.233.43.70:8027&fcc-type=huawei
