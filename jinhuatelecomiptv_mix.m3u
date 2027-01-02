@@ -1,4 +1,4 @@
-#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"
+#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml.gz"
 #EXTINF:-1 tvg-id="CCTV1综合" tvg-name="CCTV1综合" tvg-logo="https://myepg.org/Logo/CCTV1.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228078/10000100000000060000000002460690_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV1综合
 rtp://233.50.201.118:5140?fcc=115.233.43.70:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="CCTV2财经" tvg-name="CCTV2财经" tvg-logo="https://myepg.org/Logo/CCTV2.png" group-title="央视" catchup="default" catchup-source="rtsp://115.233.43.111:554/PLTV/88888913/224/3221228083/10000100000000060000000002633372_0.smil?playseek={utc:YmdHMS}-{utcend:YmdHMS}&r2h-seek-tz=UTC-8",CCTV2财经
