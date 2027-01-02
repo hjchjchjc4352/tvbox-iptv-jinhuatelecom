@@ -1,4 +1,3 @@
-
 import os
 import re
 import gzip
@@ -23,6 +22,7 @@ OUTPUT_ONE_TXT = "oneiptv.txt"
 OUTPUT_ONE_M3U = "oneiptv.m3u"
 
 OUTPUT_MIX_M3U = "jinhuatelecomiptv_mix.m3u"
+OUTPUT_MIX_TVBOX_M3U = "jinhuatelecomiptv_mix_tvbox.m3u"
 
 EPG_URL = "https://myepg.org/EPG/Zhejiang_Unicast.xml.gz"
 
@@ -804,6 +804,59 @@ def add_catchup(extinf, unicast_url):
 
 
 # ============================================================
+# TVBox 专用回看转换（仅改已配置 catchup-source 的频道）
+# ============================================================
+
+def convert_catchup_source_for_tvbox(source):
+
+    # 仅替换时间占位符，保留 playseek=、运营商回看地址与其余参数
+    converted = source.replace(
+        "{utc:YmdHMS}",
+        "${(b)yyyyMMddHHmmss}",
+    )
+    converted = converted.replace(
+        "{utcend:YmdHMS}",
+        "${(e)yyyyMMddHHmmss}",
+    )
+    return converted
+
+
+def build_tvbox_mix_lines(source_mix_lines):
+
+    tvbox_lines = []
+    converted_count = 0
+    skipped_no_catchup = 0
+
+    for line in source_mix_lines:
+
+        if not line.startswith("#EXTINF"):
+            tvbox_lines.append(line)
+            continue
+
+        catchup_source = get_attr(line, "catchup-source")
+
+        if not catchup_source:
+            skipped_no_catchup += 1
+            tvbox_lines.append(line)
+            continue
+
+        new_source = convert_catchup_source_for_tvbox(catchup_source)
+
+        updated_line = replace_attr(line, "catchup-source", new_source)
+        # 确保保留 catchup="default"（若原行已有则不变，若缺失则补上）
+        if not get_attr(updated_line, "catchup"):
+            prefix, channel_name = updated_line.split(",", 1)
+            updated_line = f'{prefix} catchup="default",{channel_name}'
+
+        if new_source != catchup_source:
+            converted_count += 1
+
+        tvbox_lines.append(updated_line)
+
+    return tvbox_lines, converted_count, skipped_no_catchup
+
+
+# ============================================================
 # 检查组播文件
 # ============================================================
 
@@ -979,12 +1032,21 @@ for line in one_lines:
 
 
 # ============================================================
-# 写入混合 M3U
+# 写入混合 M3U（RTP2HTTPD 兼容版 + TVBox 专用版）
 # ============================================================
 
 with open(OUTPUT_MIX_M3U, "w", encoding="utf-8") as f:
 
     for line in mix_lines:
+        f.write(line + "\n")
+
+tvbox_mix_lines, tvbox_converted_count, tvbox_skipped_no_catchup = (
+    build_tvbox_mix_lines(mix_lines)
+)
+
+with open(OUTPUT_MIX_TVBOX_M3U, "w", encoding="utf-8") as f:
+
+    for line in tvbox_mix_lines:
         f.write(line + "\n")
 
 
@@ -1055,17 +1117,21 @@ print(f"多源 M3U：{OUTPUT_M3U}")
 print(f"单源 TXT：{OUTPUT_ONE_TXT}")
 print(f"单源 M3U：{OUTPUT_ONE_M3U}")
 print(f"混合 M3U：{OUTPUT_MIX_M3U}")
+print(f"TVBox 混合 M3U：{OUTPUT_MIX_TVBOX_M3U}")
 
 print("--------------------------------------")
 
 print(f"组播频道：{multicast_count}")
 print(f"单播补全：{unicast_supplement_count}")
 print(f"混合总频道：{len(added_keys)}")
+print(f"TVBox 回看占位符转换：{tvbox_converted_count} 条")
+print(f"TVBox 无回看地址跳过：{tvbox_skipped_no_catchup} 条")
 
 print("--------------------------------------")
 
 print(f"回看 IP：{ONE_IP}")
 print("回看时间格式：{utc:YmdHMS}-{utcend:YmdHMS}")
+print("TVBox 回看时间格式：${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}")
 print("回看时区处理：r2h-seek-tz=UTC-8")
 
 print("--------------------------------------")
