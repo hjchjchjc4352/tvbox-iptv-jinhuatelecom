@@ -21,8 +21,8 @@ OUTPUT_M3U = "jinhuatelecomiptv.m3u"
 OUTPUT_ONE_TXT = "oneiptv.txt"
 OUTPUT_ONE_M3U = "oneiptv.m3u"
 
-OUTPUT_MIX_M3U = "jinhuatelecomiptv_mix.m3u"                 # RTP2HTTPD 原始兼容版
-OUTPUT_MIX_TVBOX_M3U = "jinhuatelecomiptv_mix_tvbox.m3u"     # TVBox 专用版
+OUTPUT_MIX_M3U = "jinhuatelecomiptv_mix.m3u"
+OUTPUT_MIX_TVBOX_M3U = "jinhuatelecomiptv_mix_tvbox.m3u"
 
 EPG_URL = "https://myepg.org/EPG/Zhejiang_Unicast.xml.gz"
 
@@ -539,7 +539,7 @@ def write_original_m3u(output_file, source_lines):
             f.write(
                 '#EXTINF:-1 '
                 'catchup="append" '
-                'catchup-source="?playseek=\( {(b)yyyyMMddHHmmss}- \){(e)yyyyMMddHHmmss}" '
+                'catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" '
                 f'tvg-id="{meta["tvg-id"]}" '
                 f'tvg-name="{meta["tvg-name"]}" '
                 f'tvg-logo="{meta["tvg-logo"]}" '
@@ -754,42 +754,26 @@ def parse_multicast_m3u(filename):
 
 
 # ============================================================
-# 回看功能
+# 回看功能（修复原代码缺失的函数）
 # ============================================================
 
-def build_catchup_source(unicast_url, for_tvbox=False):
-    """
-    生成回看地址。
-    for_tvbox=False → RTP2HTTPD 兼容格式 {utc:YmdHMS}-{utcend:YmdHMS}
-    for_tvbox=True  → TVBox 格式 \( {(b)yyyyMMddHHmmss}- \){(e)yyyyMMddHHmmss}
-    """
+def build_catchup_source(unicast_url):
+
     unicast_url = unicast_url.strip()
 
     separator = (
         "&" if "?" in unicast_url else "?"
     )
 
-    if for_tvbox:
-        time_format = (
-            "playseek=\( {(b)yyyyMMddHHmmss}- \){(e)yyyyMMddHHmmss}"
-        )
-    else:
-        time_format = (
-            "playseek={utc:YmdHMS}-{utcend:YmdHMS}"
-        )
-
     return (
         f"{unicast_url}{separator}"
-        f"{time_format}"
+        "playseek={utc:YmdHMS}-{utcend:YmdHMS}"
         "&r2h-seek-tz=UTC-8"
     )
 
 
-def add_catchup(extinf, unicast_url, for_tvbox=False):
-    """
-    给 EXTINF 添加 / 更新回看属性。
-    只处理 catchup 和 catchup-source，其他属性完全不动。
-    """
+def add_catchup(extinf, unicast_url):
+
     # 删除原有回看属性，避免重复
     extinf = re.sub(
         r'\s+catchup="[^"]*"',
@@ -804,8 +788,7 @@ def add_catchup(extinf, unicast_url, for_tvbox=False):
     )
 
     catchup_source = build_catchup_source(
-        unicast_url,
-        for_tvbox=for_tvbox
+        unicast_url
     )
 
     prefix, channel_name = extinf.split(",", 1)
@@ -818,6 +801,59 @@ def add_catchup(extinf, unicast_url, for_tvbox=False):
     )
 
     return extinf
+
+
+# ============================================================
+# TVBox 专用回看转换（仅改已配置 catchup-source 的频道）
+# ============================================================
+
+def convert_catchup_source_for_tvbox(source):
+
+    # 仅替换时间占位符，保留 playseek=、运营商回看地址与其余参数
+    converted = source.replace(
+        "{utc:YmdHMS}",
+        "${(b)yyyyMMddHHmmss}",
+    )
+    converted = converted.replace(
+        "{utcend:YmdHMS}",
+        "${(e)yyyyMMddHHmmss}",
+    )
+    return converted
+
+
+def build_tvbox_mix_lines(source_mix_lines):
+
+    tvbox_lines = []
+    converted_count = 0
+    skipped_no_catchup = 0
+
+    for line in source_mix_lines:
+
+        if not line.startswith("#EXTINF"):
+            tvbox_lines.append(line)
+            continue
+
+        catchup_source = get_attr(line, "catchup-source")
+
+        if not catchup_source:
+            skipped_no_catchup += 1
+            tvbox_lines.append(line)
+            continue
+
+        new_source = convert_catchup_source_for_tvbox(catchup_source)
+
+        updated_line = replace_attr(line, "catchup-source", new_source)
+        # 确保保留 catchup="default"（若原行已有则不变，若缺失则补上）
+        if not get_attr(updated_line, "catchup"):
+            prefix, channel_name = updated_line.split(",", 1)
+            updated_line = f'{prefix} catchup="default",{channel_name}'
+
+        if new_source != catchup_source:
+            converted_count += 1
+
+        tvbox_lines.append(updated_line)
+
+    return tvbox_lines, converted_count, skipped_no_catchup
 
 
 # ============================================================
@@ -843,188 +879,174 @@ if not multicast_entries:
 
 
 # ============================================================
-# 生成混合 M3U（核心逻辑，支持两种格式）
+# 生成混合 M3U
 # ============================================================
 
-def generate_mix_m3u(for_tvbox=False):
-    """
-    生成混合列表。
-    for_tvbox=False → 输出 jinhuatelecomiptv_mix.m3u（RTP2HTTPD 兼容）
-    for_tvbox=True  → 输出 jinhuatelecomiptv_mix_tvbox.m3u（TVBox 专用）
-    """
-    mix_lines = []
+mix_lines = []
 
-    mix_lines.append(
-        f'#EXTM3U x-tvg-url="{EPG_URL}"'
+mix_lines.append(
+    f'#EXTM3U x-tvg-url="{EPG_URL}"'
+)
+
+multicast_keys = set()
+added_keys = set()
+
+
+# ------------------------------------------------------------
+# 第一部分：组播频道优先
+# ------------------------------------------------------------
+
+for entry in multicast_entries:
+
+    name = entry["name"]
+
+    key = normalize_name(name)
+
+    if key in added_keys:
+        continue
+
+    extinf = entry["extinf"]
+    url = entry["url"]
+
+    extinf = extinf.replace(
+        "https://{{your_logo_address}}",
+        LOGO_BASE
     )
 
-    multicast_keys = set()
-    added_keys = set()
-    local_quality_stats = {
-        "高清": 0,
-        "未标注": 0,
-        "标清": 0,
-    }
+    meta = get_logo_meta(name)
 
-    # ------------------------------------------------------------
-    # 第一部分：组播频道优先
-    # ------------------------------------------------------------
-    for entry in multicast_entries:
+    # 强制统一 EPG ID
+    extinf = replace_attr(
+        extinf,
+        "tvg-id",
+        meta["tvg-id"]
+    )
 
-        name = entry["name"]
+    # 统一 tvg-name
+    extinf = replace_attr(
+        extinf,
+        "tvg-name",
+        meta["tvg-name"]
+    )
 
-        key = normalize_name(name)
+    # 更新 Logo
+    if meta["tvg-logo"]:
 
-        if key in added_keys:
-            continue
-
-        extinf = entry["extinf"]
-        url = entry["url"]
-
-        extinf = extinf.replace(
-            "https://{{your_logo_address}}",
-            LOGO_BASE
-        )
-
-        meta = get_logo_meta(name)
-
-        # 强制统一 EPG ID
         extinf = replace_attr(
             extinf,
-            "tvg-id",
-            meta["tvg-id"]
+            "tvg-logo",
+            meta["tvg-logo"]
         )
 
-        # 统一 tvg-name
-        extinf = replace_attr(
-            extinf,
-            "tvg-name",
-            meta["tvg-name"]
-        )
+    # 查找最佳单播回看地址
+    unicast = best_unicast_by_key.get(key)
 
-        # 更新 Logo
-        if meta["tvg-logo"]:
-
-            extinf = replace_attr(
-                extinf,
-                "tvg-logo",
-                meta["tvg-logo"]
-            )
-
-        # 查找最佳单播回看地址
-        unicast = best_unicast_by_key.get(key)
-
-        if unicast:
-
-            extinf = add_catchup(
-                extinf,
-                unicast["url"],
-                for_tvbox=for_tvbox
-            )
-
-            if unicast["rank"] == 3:
-
-                local_quality_stats["高清"] += 1
-
-            elif unicast["rank"] == 1:
-
-                local_quality_stats["标清"] += 1
-
-            else:
-
-                local_quality_stats["未标注"] += 1
-
-        mix_lines.append(extinf)
-        mix_lines.append(url)
-
-        multicast_keys.add(key)
-        added_keys.add(key)
-
-    # ------------------------------------------------------------
-    # 第二部分：组播没有的频道，用单播补全
-    # ------------------------------------------------------------
-    current_group = ""
-    supplemented_keys = set()
-
-    for line in one_lines:
-
-        if line.endswith(",#genre#"):
-
-            current_group = line.replace(
-                ",#genre#", ""
-            )
-
-            continue
-
-        if "," not in line:
-            continue
-
-        name, url = line.split(",", 1)
-
-        key = normalize_name(name)
-
-        if not key:
-            continue
-
-        if key in multicast_keys:
-            continue
-
-        if key in supplemented_keys:
-            continue
-
-        best = best_unicast_by_key.get(key)
-
-        if not best:
-            continue
-
-        selected_name = best["name"]
-        selected_url = best["url"]
-
-        meta = get_logo_meta(selected_name)
-
-        extinf = (
-            '#EXTINF:-1 '
-            f'tvg-id="{meta["tvg-id"]}" '
-            f'tvg-name="{meta["tvg-name"]}" '
-            f'tvg-logo="{meta["tvg-logo"]}" '
-            f'group-title="{current_group}",'
-            f'{selected_name}'
-        )
+    if unicast:
 
         extinf = add_catchup(
             extinf,
-            selected_url,
-            for_tvbox=for_tvbox
+            unicast["url"]
         )
 
-        mix_lines.append(extinf)
-        mix_lines.append(selected_url)
+        if unicast["rank"] == 3:
 
-        supplemented_keys.add(key)
-        added_keys.add(key)
+            quality_stats["高清"] += 1
 
-    return mix_lines, multicast_keys, supplemented_keys, local_quality_stats, added_keys
+        elif unicast["rank"] == 1:
+
+            quality_stats["标清"] += 1
+
+        else:
+
+            quality_stats["未标注"] += 1
+
+    mix_lines.append(extinf)
+    mix_lines.append(url)
+
+    multicast_keys.add(key)
+    added_keys.add(key)
+
+
+# ------------------------------------------------------------
+# 第二部分：组播没有的频道，用单播补全
+# ------------------------------------------------------------
+
+current_group = ""
+supplemented_keys = set()
+
+for line in one_lines:
+
+    if line.endswith(",#genre#"):
+
+        current_group = line.replace(
+            ",#genre#", ""
+        )
+
+        continue
+
+    if "," not in line:
+        continue
+
+    name, url = line.split(",", 1)
+
+    key = normalize_name(name)
+
+    if not key:
+        continue
+
+    if key in multicast_keys:
+        continue
+
+    if key in supplemented_keys:
+        continue
+
+    best = best_unicast_by_key.get(key)
+
+    if not best:
+        continue
+
+    selected_name = best["name"]
+    selected_url = best["url"]
+
+    meta = get_logo_meta(selected_name)
+
+    extinf = (
+        '#EXTINF:-1 '
+        f'tvg-id="{meta["tvg-id"]}" '
+        f'tvg-name="{meta["tvg-name"]}" '
+        f'tvg-logo="{meta["tvg-logo"]}" '
+        f'group-title="{current_group}",'
+        f'{selected_name}'
+    )
+
+    extinf = add_catchup(
+        extinf,
+        selected_url
+    )
+
+    mix_lines.append(extinf)
+    mix_lines.append(selected_url)
+
+    supplemented_keys.add(key)
+    added_keys.add(key)
 
 
 # ============================================================
-# 生成两份混合 M3U
+# 写入混合 M3U（RTP2HTTPD 兼容版 + TVBox 专用版）
 # ============================================================
-
-# 1. RTP2HTTPD 原始兼容版（保留 {utc} 格式）
-mix_lines_r2h, multicast_keys, supplemented_keys, quality_stats, added_keys = generate_mix_m3u(for_tvbox=False)
 
 with open(OUTPUT_MIX_M3U, "w", encoding="utf-8") as f:
 
-    for line in mix_lines_r2h:
+    for line in mix_lines:
         f.write(line + "\n")
 
-
-# 2. TVBox 专用版（使用 ${(b)} / ${(e)} 格式）
-mix_lines_tvbox, _, _, _, _ = generate_mix_m3u(for_tvbox=True)
+tvbox_mix_lines, tvbox_converted_count, tvbox_skipped_no_catchup = (
+    build_tvbox_mix_lines(mix_lines)
+)
 
 with open(OUTPUT_MIX_TVBOX_M3U, "w", encoding="utf-8") as f:
 
-    for line in mix_lines_tvbox:
+    for line in tvbox_mix_lines:
         f.write(line + "\n")
 
 
@@ -1094,20 +1116,22 @@ print(f"多源 TXT：{OUTPUT_TXT}")
 print(f"多源 M3U：{OUTPUT_M3U}")
 print(f"单源 TXT：{OUTPUT_ONE_TXT}")
 print(f"单源 M3U：{OUTPUT_ONE_M3U}")
-print(f"混合 M3U（RTP2HTTPD 兼容）：{OUTPUT_MIX_M3U}")
-print(f"混合 M3U（TVBox 专用）：{OUTPUT_MIX_TVBOX_M3U}")
+print(f"混合 M3U：{OUTPUT_MIX_M3U}")
+print(f"TVBox 混合 M3U：{OUTPUT_MIX_TVBOX_M3U}")
 
 print("--------------------------------------")
 
 print(f"组播频道：{multicast_count}")
 print(f"单播补全：{unicast_supplement_count}")
 print(f"混合总频道：{len(added_keys)}")
+print(f"TVBox 回看占位符转换：{tvbox_converted_count} 条")
+print(f"TVBox 无回看地址跳过：{tvbox_skipped_no_catchup} 条")
 
 print("--------------------------------------")
 
 print(f"回看 IP：{ONE_IP}")
-print("RTP2HTTPD 回看时间格式：{utc:YmdHMS}-{utcend:YmdHMS}")
-print("TVBox 回看时间格式：\( {(b)yyyyMMddHHmmss}- \){(e)yyyyMMddHHmmss}")
+print("回看时间格式：{utc:YmdHMS}-{utcend:YmdHMS}")
+print("TVBox 回看时间格式：${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}")
 print("回看时区处理：r2h-seek-tz=UTC-8")
 
 print("--------------------------------------")
